@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: '22'
 
-    - name: Install dependencies
+      - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
             npm ci --legacy-peer-deps
