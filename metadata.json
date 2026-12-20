@@ -1,0 +1,6 @@
+{
+  "name": "GlobeStudy — International Business",
+  "description": "Interactive International Business study guide covering Market Entry Strategies, Trade Policy Instruments, Global Institutions & Regional Blocs, and International Business Strategy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

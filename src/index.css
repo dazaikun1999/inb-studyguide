@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Light Mode Palette Tokens */
+  --color-canvas: #faf8f5;
+  --color-sidebar: #f2ede6;
+  --color-surface: #ffffff;
+  --color-ink: #141413;
+  --color-ink-muted: #5c5852;
+
+  /* Chapter 1: Coral / Blush */
+  --color-ch1: #f7c6c7;
+  --color-ch1-soft: #fdecec;
+  --color-ch1-dark: #3a2327;
+  --color-ch1-dark-accent: #d98286;
+
+  /* Chapter 2: Warm Peach / Apricot */
+  --color-ch2: #f6d7b0;
+  --color-ch2-soft: #fef2e2;
+  --color-ch2-dark: #382b1e;
+  --color-ch2-dark-accent: #d9a468;
+
+  /* Chapter 3: Soft Lavender / Lilac */
+  --color-ch3: #ddd4fc;
+  --color-ch3-soft: #f0ecfe;
+  --color-ch3-dark: #28233d;
+  --color-ch3-dark-accent: #a695e8;
+
+  /* Chapter 4: Fresh Mint / Sage */
+  --color-ch4: #c6f1da;
+  --color-ch4-soft: #e6faef;
+  --color-ch4-dark: #1d352b;
+  --color-ch4-dark-accent: #6ec496;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    background-color: #faf8f5;
+    color: #141413;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    background-color: #101216;
+    color: #f3efe9;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100vh;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #faf8f5;
+    color: #141413;
+  }
+
+  :root.dark body {
+    background-color: #101216;
+    color: #f3efe9;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbars */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(20, 20, 19, 0.14);
+  border-radius: 9999px;
+}
+
+:root.dark .custom-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(243, 239, 233, 0.16);
+}
+
+/* 3D Flashcard Flip */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Staggered card entrance animation */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise-in {
+  animation: riseIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out both;
+}
+
+/* Zero-buffer live wavy View Transition theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Ensure child cards/buttons render final theme colors instantly in snapshot */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise-in,
+  .animate-fade-in {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean search highlight */
+mark.study-highlight {
+  background-color: #fde047;
+  color: #141413;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+:root.dark mark.study-highlight {
+  background-color: #facc15;
+  color: #101216;
+}
+
+/* Print / Export Study Sheet styling */
+@media print {
+  @page {
+    margin: 1.2cm;
+    size: A4;
+  }
+
+  body, :root, :root.dark, :root.dark body {
+    background: #ffffff !important;
+    color: #141413 !important;
+    font-size: 11px !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-full {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #d4d4d8 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    margin-bottom: 12px !important;
+  }
+
+  table {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    width: 100% !important;
+  }
+}
